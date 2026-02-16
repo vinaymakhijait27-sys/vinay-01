@@ -1,0 +1,95 @@
+{% extends 'myapp/base.html' %}
+{% load static %}
+
+
+
+
+
+{% block content %}
+
+
+{% block title %}Dashboard{% endblock %}
+<div class="container mt-4" style="padding-top: 600px;">
+
+
+    <!-- Cards Row -->
+    <div class="row g-3">
+        <div class="col-md-3">
+            <div class="card text-center p-3">
+                <h6>Total Computers</h6>
+                <h2 class="text-primary">{{ product.registration_number }}</h2>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center p-3">
+                <h6>Under AMC</h6>
+                <h2 class="text-success">{{ under_AMC }}</h2>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center p-3">
+                <h6>Out of AMC</h6>
+                <h2 class="text-warning">{{ out_of_AMC }}</h2>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center p-3">
+                <h6>Disposed</h6>
+                <h2 class="text-danger">{{ disposed }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="row mt-4 g-3">
+        <div class="col-md-6">
+            <div class="card p-3">
+                <h6 class="fw-bold">Status Pie Chart</h6>
+                <canvas id="pieChart"></canvas>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card p-3">
+                <h6 class="fw-bold">Status Bar Chart</h6>
+                <canvas id="barChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Chart JS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const underAMC = {{ under_AMC }};
+    const outOfAMC = {{ out_of_AMC }};
+    const disposed = {{ disposed }};
+
+    // Pie Chart
+    new Chart(document.getElementById('pieChart'), {
+        type: 'pie',
+        data: {
+            labels: ['Under AMC', 'Out of AMC', 'Disposed'],
+            datasets: [{
+                data: [underAMC, outOfAMC, disposed],
+                backgroundColor: ['#28a745', '#ffc107', '#dc3545']
+            }]
+        }
+    });
+
+    // Bar Chart
+    new Chart(document.getElementById('barChart'), {
+        type: 'bar',
+        data: {
+            labels: ['Under AMC', 'Out of AMC', 'Disposed'],
+            datasets: [{
+                label: 'Computers',
+                data: [underAMC, outOfAMC, disposed],
+                backgroundColor: ['#28a745', '#ffc107', '#dc3545']
+            }]
+        },
+        options: {
+            plugins: { legend: { display: false } }
+        }
+    });
+</script>
+{% endblock %}
